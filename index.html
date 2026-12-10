@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviço Certo · Auto Center Silva</title>
+  <meta name="description" content="Demonstração interativa do Serviço Certo na Auto Center Silva: gestão de orçamentos por placa, WhatsApp com texto pronto e aprovação com comprovante obrigatório. Licença única, sem mensalidade.">
+  <meta property="og:title" content="Serviço Certo · Demonstração Auto Center Silva">
+  <meta property="og:description" content="Orçamentos por placa, mensagem pronta para WhatsApp e aprovação com print ou PDF obrigatório. Pagamento único, sem mensalidade.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='white'%3ESC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <!--
+    Serviço Certo — Fase 1: Demonstração Estática + Apresentação Comercial (GitHub Pages)
+    Rotas: #painel | #orcamento/novo | #orcamento/ORC-XXXX | #clientes | #configuracoes | #backup | #comercial
+    Os atributos name="..." e blocos comentados seguem o contrato para os templates Jinja2 das próximas fases.
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:rounded" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- bloco: cabecalho -->
+  <header class="topbar no-print">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-2.5">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#painel" class="flex items-center gap-2.5 min-w-0 text-white no-underline group">
+          <span class="w-9 h-9 rounded-lg bg-emerald-600/20 border border-emerald-400/30 grid place-items-center flex-shrink-0 text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path stroke-linecap="round" d="M3.5 10.5h6M14.5 10.5h6M12 14.5v6.5"></path>
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span id="header-empresa-nome" class="block font-semibold text-sm sm:text-base leading-tight truncate">Auto Center Silva</span>
+            <span class="block text-[11px] text-slate-400 leading-tight">Serviço Certo · Oficina Mecânica</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1 order-3 lg:order-2 w-full lg:w-auto overflow-x-auto pb-1 lg:pb-0" aria-label="Navegação principal">
+        <a class="nav-item" href="#painel" data-nav="painel">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Orçamentos
+        </a>
+        <a class="nav-item" href="#clientes" data-nav="clientes">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Clientes
+        </a>
+        <a class="nav-item" href="#configuracoes" data-nav="configuracoes">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Configurações
+        </a>
+        <a class="nav-item" href="#backup" data-nav="backup">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+          Backup
+        </a>
+        <a class="nav-item nav-comercial" href="#comercial" data-nav="comercial">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Sobre o Sistema &amp; Valores
+        </a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-2.5 order-2 lg:order-3">
+        <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 rounded-full pl-1.5 pr-3 py-1">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold grid place-items-center">AS</span>
+          <span class="text-xs leading-tight">
+            <span class="block font-semibold text-slate-100">Oficina Demo</span>
+            <span class="block text-[10px] text-slate-400">Modo local</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-ribbon no-print">
+    <div class="wrap flex flex-wrap items-center justify-between gap-2 py-1.5">
+      <p class="m-0 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span><strong>Demonstração interativa:</strong> dados salvos no navegador (<code>localStorage</code>) · Nicho ativo: <strong>Oficina Mecânica</strong> + módulo global <strong>Serviços Gerais / Outros</strong>.</span>
+      </p>
+      <button type="button" class="text-xs font-semibold text-slate-700 hover:text-slate-950 underline underline-offset-2 cursor-pointer bg-transparent border-0" data-action="restaurar-exemplo">Restaurar dados de exemplo</button>
+    </div>
+  </div>
+  <!-- /bloco: cabecalho -->
+
+  <main id="conteudo" class="wrap py-6 flex-1">
+    <!-- bloco: painel -->
+    <section id="tela-painel" aria-labelledby="titulo-painel">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <form role="search" class="flex-1 relative" onsubmit="return false">
+          <label class="sr-only" for="busca">Buscar orçamento</label>
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input class="w-full bg-white border border-slate-300 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20" id="busca" name="busca" type="search" placeholder="Buscar por cliente, telefone, código CLI ou placa do veículo (ex: ABC1D23)" autocomplete="off">
+        </form>
+        <a class="btn btn-primary whitespace-nowrap shadow-sm" href="#orcamento/novo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"></path></svg>
+          Novo Orçamento
+        </a>
+      </div>
+
+      <div id="cards-status" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5"></div>
+
+      <div class="card mt-5 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 border-b border-slate-200 bg-white">
+          <div>
+            <h1 id="titulo-painel" class="text-lg font-bold text-slate-900 m-0">Orçamentos</h1>
+            <p id="contagem-lista" class="text-xs text-slate-500 mt-0.5 m-0" aria-live="polite"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="filtro-select" class="sr-only">Filtrar por status</label>
+            <select id="filtro-select" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-emerald-600 focus:outline-none">
+              <option value="">Todos os status</option>
+              <option value="rascunho">Rascunho</option>
+              <option value="enviado">Enviado</option>
+              <option value="aprovado">Aprovado</option>
+              <option value="em_execucao">Em Execução</option>
+              <option value="concluido">Concluído</option>
+            </select>
+            <button type="button" id="btn-limpar-filtro" class="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 !text-xs" data-action="limpar-filtros" hidden>Limpar</button>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
+          <table class="tabela-orcamentos">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Cliente</th>
+                <th>Telefone</th>
+                <th>Veículo / Placa</th>
+                <th>Quilometragem</th>
+                <th>Peças / Serviços</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th class="text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-orcamentos-body"></tbody>
+          </table>
+        </div>
+
+        <div id="lista-orcamentos-mobile" class="md:hidden divide-y divide-slate-200"></div>
+        <div id="lista-orcamentos-vazia" class="p-8 text-center text-slate-500 text-sm" hidden></div>
+      </div>
+    </section>
+    <!-- /bloco: painel -->
+
+    <!-- bloco: orcamento -->
+    <section id="tela-orcamento" hidden aria-labelledby="titulo-orcamento">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 no-underline" href="#painel">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+          Voltar aos orçamentos
+        </a>
+        <button type="button" class="btn btn-secondary !text-xs !py-1.5 !min-h-0" data-action="imprimir">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Imprimir / Salvar PDF
+        </button>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <h1 id="titulo-orcamento" class="text-2xl sm:text-3xl font-bold text-slate-900 m-0">Novo Orçamento</h1>
+        <span id="badge-status" class="chip chip-rascunho">Rascunho</span>
+      </div>
+
+      <div class="mt-5 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-5 items-start">
+        <form id="form-orcamento" autocomplete="off" novalidate>
+          <p id="aviso-travado" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-900 font-medium" hidden></p>
+          <p id="aviso-enviado" class="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-sm text-sky-900" hidden>Este orçamento já foi marcado como enviado. Se alterar os itens, gere uma nova mensagem antes de reenviar.</p>
+          <p id="nota-concluido" class="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3.5 py-2.5 text-sm text-teal-900" hidden>Atendimento concluído. Os valores permanecem travados para segurança.</p>
+
+          <fieldset class="card p-4 sm:p-5">
+            <legend class="px-1.5 text-sm font-bold text-slate-800 uppercase tracking-wide">1. Cliente</legend>
+            <div class="mt-2">
+              <label class="block text-sm font-medium text-slate-700" for="cliente_codigo">Selecionar cliente existente ou cadastrar novo</label>
+              <select class="field" id="cliente_codigo" name="cliente_codigo"></select>
+              <p class="mt-1.5 text-xs text-slate-500">Código único do cliente: <strong id="cliente_codigo_view" class="text-slate-800">CLI-0001</strong> <span id="cliente_codigo_nota"></span></p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5 mt-3">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700" for="cliente_nome">Nome completo *</label>
+                <input class="field" id="cliente_nome" name="cliente_nome" required maxlength="120" placeholder="Ex.: Carlos Eduardo" autocomplete="off">
+                <p id="erro-cliente" class="erro" data-erro hidden></p>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700" for="cliente_telefone">Telefone / WhatsApp *</label>
+                <input class="field" id="cliente_telefone" name="cliente_telefone" required maxlength="20" inputmode="tel" placeholder="(11) 98888-0000" autocomplete="off">
+                <p id="erro-telefone" class="erro" data-erro hidden></p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label class="block text-sm font-medium text-slate-700" for="cliente_endereco">Endereço <span class="font-normal text-slate-400">(opcional · CPF não exigido por LGPD)</span></label>
+              <input class="field" id="cliente_endereco" name="cliente_endereco" maxlength="180" placeholder="Rua, número e bairro" autocomplete="off">
+            </div>
+          </fieldset>
+
+          <fieldset class="card p-4 sm:p-5 mt-4">
+            <legend class="px-1.5 text-sm font-bold text-slate-800 uppercase tracking-wide">2. Veículo (Nicho Oficina Mecânica)</legend>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-2">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700" for="placa">Placa</label>
+                <input class="field uppercase font-mono" id="placa" name="placa" maxlength="8" autocapitalize="characters" spellcheck="false" placeholder="ABC1D23" autocomplete="off">
+                <p id="erro-placa" class="erro" data-erro hidden></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="marca">Marca</label>
+                <input class="field" id="marca" name="marca" maxlength="60" placeholder="Honda" autocomplete="off">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="modelo">Modelo</label>
+                <input class="field" id="modelo" name="modelo" maxlength="60" placeholder="Civic 2.0" autocomplete="off">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="ano">Ano</label>
+                <input class="field" id="ano" name="ano" maxlength="4" inputmode="numeric" placeholder="2019" autocomplete="off">
+                <p id="erro-ano" class="erro" data-erro hidden></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="quilometragem">Quilometragem (km)</label>
+                <input class="field" id="quilometragem" name="quilometragem" maxlength="7" inputmode="numeric" placeholder="78450" autocomplete="off">
+              </div>
+            </div>
+            <div class="mt-3">
+              <label class="block text-sm font-medium text-slate-700" for="relato">Relato / Problema informado</label>
+              <textarea class="field" id="relato" name="relato" rows="2" maxlength="800" placeholder="Descreva os sintomas ou solicitação do cliente"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="card p-4 sm:p-5 mt-4">
+            <legend class="px-1.5 text-sm font-bold text-slate-800 uppercase tracking-wide">3. Peças, Serviços e Serviços Gerais / Outros</legend>
+            <div class="mt-2 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900 flex items-start gap-2">
+              <svg class="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              <span><strong>Herança global:</strong> itens de <strong>Serviços Gerais / Outros</strong> (ex.: leva e traz, guincho, lavagem técnica, deslocamento) vêm do módulo único <code>core/servicos_gerais/</code> e funcionam em qualquer segmento sem duplicar código.</span>
+            </div>
+            <div id="lista-itens" class="grid gap-3 mt-3"></div>
+            <p id="erro-itens" class="erro" data-erro hidden></p>
+            <div class="mt-3 flex flex-wrap gap-2 no-print">
+              <button type="button" class="btn btn-secondary" id="btn-adicionar-item" data-action="adicionar-item">+ Adicionar Peça / Serviço</button>
+              <button type="button" class="btn btn-ghost text-emerald-800 border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100" id="btn-adicionar-geral" data-action="adicionar-item-geral">+ Adicionar Serviço Geral / Outro</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="card p-4 sm:p-5 mt-4">
+            <legend class="px-1.5 text-sm font-bold text-slate-800 uppercase tracking-wide">4. Garantia e Validade</legend>
+            <div class="mt-2">
+              <label class="block text-sm font-medium text-slate-700" for="garantia">Condições de garantia e validade do orçamento</label>
+              <input class="field" id="garantia" name="garantia" maxlength="240" autocomplete="off">
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="grid gap-3.5 lg:sticky lg:top-20">
+          <section class="card p-4 sm:p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 m-0">Total do Orçamento</p>
+            <output class="dinheiro block text-3xl font-bold text-slate-900 mt-1" id="valor_total" name="valor_total" form="form-orcamento">R$&nbsp;0,00</output>
+            <p id="resumo-contagem" class="text-xs text-slate-500 mt-1 m-0">0 itens</p>
+            <div class="mt-3 pt-3 border-t border-slate-100">
+              <p id="linha-codigo-aprovacao" class="text-xs font-medium text-slate-600 m-0" hidden></p>
+            </div>
+          </section>
+
+          <section id="bloco-comprovante" class="card p-4 border-emerald-200 bg-emerald-50/30" hidden>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <h2 class="text-sm font-bold text-slate-900 m-0">Comprovante de Aprovação</h2>
+            </div>
+            <p id="comprovante-meta" class="text-xs text-slate-600 mt-2 m-0"></p>
+            <p id="comprovante-obs" class="text-xs text-slate-800 mt-2 m-0"></p>
+            <img id="comprovante-img" alt="Comprovante anexado na ficha do orçamento" class="mt-3 w-full rounded-lg border border-slate-200 bg-white object-contain max-h-56" hidden>
+            <p id="comprovante-arquivo" class="text-xs font-medium text-slate-700 mt-2 m-0 break-all"></p>
+            <a id="comprovante-baixar" class="btn btn-secondary mt-3 w-full no-print" target="_blank" rel="noopener">Abrir / Baixar Comprovante</a>
+          </section>
+
+          <div id="acoes-orcamento" class="grid gap-2 no-print">
+            <button type="button" class="btn btn-primary w-full" id="btn-whatsapp" data-action="abrir-whatsapp">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+              Gerar Mensagem WhatsApp
+            </button>
+            <button type="button" class="btn btn-secondary w-full" id="btn-salvar" data-action="salvar">Salvar</button>
+            <button type="button" class="btn btn-secondary w-full" id="btn-enviar" data-action="marcar-enviado">Marcar como Enviado</button>
+            <button type="button" class="btn btn-ink w-full" id="btn-aprovar" data-action="abrir-aprovacao">Registrar Aprovação do Cliente</button>
+            <button type="button" class="btn btn-secondary w-full" id="btn-execucao" data-action="marcar-execucao" hidden>Marcar Em Execução</button>
+            <button type="button" class="btn btn-primary w-full" id="btn-concluir" data-action="marcar-concluido" hidden>Marcar como Concluído</button>
+            <button type="button" class="btn btn-danger w-full" id="btn-excluir" data-action="excluir" hidden>Excluir Rascunho</button>
+            <a class="btn btn-ghost w-full" href="#painel">Voltar à lista</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- /bloco: orcamento -->
+
+    <!-- bloco: clientes -->
+    <section id="tela-clientes" hidden aria-labelledby="titulo-clientes">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 id="titulo-clientes" class="text-2xl font-bold text-slate-900 m-0">Clientes</h1>
+          <p class="text-sm text-slate-500 mt-0.5 m-0">Código rápido <code>CLI-XXXX</code> · CPF não obrigatório (LGPD).</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="abrir-novo-cliente">+ Novo Cliente</button>
+      </div>
+
+      <div class="mt-4">
+        <label class="sr-only" for="busca-clientes">Buscar cliente</label>
+        <input class="w-full sm:max-w-md bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-sm focus:border-emerald-600 focus:outline-none" id="busca-clientes" type="search" placeholder="Buscar por nome, telefone ou código CLI-XXXX" autocomplete="off">
+      </div>
+
+      <div class="card mt-4 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="tabela-orcamentos">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Telefone / WhatsApp</th>
+                <th>Endereço</th>
+                <th>Orçamentos</th>
+                <th class="text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-clientes-body"></tbody>
+          </table>
+        </div>
+        <div id="lista-clientes-vazia" class="p-8 text-center text-slate-500 text-sm" hidden>Nenhum cliente encontrado.</div>
+      </div>
+    </section>
+    <!-- /bloco: clientes -->
+
+    <!-- bloco: configuracoes -->
+    <section id="tela-configuracoes" hidden aria-labelledby="titulo-configuracoes">
+      <h1 id="titulo-configuracoes" class="text-2xl font-bold text-slate-900 m-0">Configurações da Oficina</h1>
+      <p class="text-sm text-slate-500 mt-1">Simulação das configurações iniciais do sistema (Setup / Preferências).</p>
+
+      <div class="grid lg:grid-cols-2 gap-5 mt-5">
+        <form id="form-config-empresa" class="card p-5" novalidate>
+          <h2 class="text-base font-bold text-slate-900 m-0">Dados da Empresa</h2>
+          <p class="text-xs text-slate-500 mt-1">CNPJ ou CPF são opcionais, conforme diretriz de privacidade.</p>
+
+          <div class="grid gap-3 mt-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700" for="cfg_nome">Nome Fantasia *</label>
+              <input class="field" id="cfg_nome" name="empresa_nome" required maxlength="100">
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="cfg_documento">CNPJ ou CPF <span class="text-slate-400 font-normal">(opcional)</span></label>
+                <input class="field" id="cfg_documento" name="empresa_documento" maxlength="20" placeholder="Opcional">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700" for="cfg_telefone">Telefone</label>
+                <input class="field" id="cfg_telefone" name="empresa_telefone" maxlength="20">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700" for="cfg_cidade">Cidade / Endereço</label>
+              <input class="field" id="cfg_cidade" name="empresa_cidade" maxlength="120">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700" for="cfg_garantia">Garantia padrão dos orçamentos</label>
+              <input class="field" id="cfg_garantia" name="garantia_padrao" maxlength="240">
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+          </div>
+        </form>
+
+        <div class="card p-5">
+          <h2 class="text-base font-bold text-slate-900 m-0">Modelo Padrão de WhatsApp</h2>
+          <p class="text-xs text-slate-500 mt-1">Variáveis disponíveis: <code>{cliente_nome}</code> <code>{codigo_orcamento}</code> <code>{veiculo}</code> <code>{placa}</code> <code>{itens}</code> <code>{valor_total}</code> <code>{garantia}</code> <code>{codigo_aprovacao}</code> <code>{empresa_nome}</code></p>
+          <label class="sr-only" for="cfg_template">Modelo padrão de WhatsApp</label>
+          <textarea class="field mt-3 font-mono text-xs" id="cfg_template" rows="11"></textarea>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" data-action="salvar-template-cfg">Salvar Modelo</button>
+            <button type="button" class="btn btn-secondary" data-action="restaurar-template-cfg">Restaurar Modelo Original</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /bloco: configuracoes -->
+
+    <!-- bloco: backup -->
+    <section id="tela-backup" hidden aria-labelledby="titulo-backup">
+      <h1 id="titulo-backup" class="text-2xl font-bold text-slate-900 m-0">Backup Local</h1>
+      <p class="text-sm text-slate-500 mt-1">Gere ou restaure cópias de segurança dos dados desta demonstração.</p>
+
+      <div class="grid md:grid-cols-2 gap-5 mt-5">
+        <div class="card p-5">
+          <h2 class="text-base font-bold text-slate-900 m-0">Exportar Cópia de Segurança</h2>
+          <p class="text-sm text-slate-600 mt-2">Baixa um arquivo <code>.json</code> com clientes, orçamentos, comprovantes e modelo de mensagem salvos neste navegador.</p>
+          <button type="button" class="btn btn-primary mt-4" data-action="exportar-backup">Baixar Backup da Demo (.json)</button>
+        </div>
+
+        <div class="card p-5">
+          <h2 class="text-base font-bold text-slate-900 m-0">Restaurar Backup ou Exemplo</h2>
+          <p class="text-sm text-slate-600 mt-2">Importe um arquivo <code>.json</code> exportado anteriormente ou restaure os dados iniciais da demonstração.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <label class="btn btn-secondary cursor-pointer">
+              Importar Backup (.json)
+              <input type="file" id="input-importar-backup" accept=".json,application/json" class="sr-only">
+            </label>
+            <button type="button" class="btn btn-danger" data-action="restaurar-exemplo">Restaurar Exemplo Original</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 mt-5 bg-slate-50">
+        <h3 class="text-sm font-bold text-slate-800 m-0">Na versão instalada (Windows / Linux)</h3>
+        <p class="text-sm text-slate-600 mt-1.5 m-0">O backup local gera um pacote <code>.zip</code> contendo o banco SQLite, todos os comprovantes em imagem/PDF, verificação de integridade SHA-256, snapshot automático antes da restauração e opção de backup em nuvem (Google Drive / OneDrive) na Versão Completa.</p>
+      </div>
+    </section>
+    <!-- /bloco: backup -->
+
+    <!-- bloco: comercial -->
+    <section id="tela-comercial" hidden aria-labelledby="titulo-comercial">
+      <div class="card p-6 sm:p-8">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Apresentação do Sistema · Licença Única</span>
+          <h1 id="titulo-comercial" class="mt-3 text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">Menos improviso no balcão, mais clareza do orçamento à aprovação.</h1>
+          <p class="mt-3 text-base sm:text-lg text-slate-600">O <strong>Serviço Certo</strong> organiza clientes, orçamentos por placa ou equipamento, envio pronto para o WhatsApp e registro obrigatório da prova de aprovação — funcionando localmente no seu computador, sem depender de mensalidade.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Orçamentos por placa ou equipamento</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">Localize qualquer atendimento pelo nome, telefone, código do cliente (<code>CLI-XXXX</code>) ou placa do veículo em segundos.</p>
+          </article>
+
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-sky-100 text-sky-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Envio rápido para WhatsApp</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">A mensagem já sai montada com itens, valores, garantia e código de aprovação. Revise, copie ou abra direto no WhatsApp.</p>
+          </article>
+
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Prova de aprovação anexada</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">Só muda para Aprovado com print ou PDF anexado. Os valores travam na ficha, evitando contestação na entrega.</p>
+          </article>
+
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-slate-200 text-slate-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Funciona offline no computador</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">Abre direto na máquina da oficina mesmo sem internet. A conexão só é usada quando você for enviar pelo WhatsApp.</p>
+          </article>
+
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Instalação simples (Windows/Linux)</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">Instalado pronto para uso no computador ou servidor local, com módulo flexível de Serviços Gerais / Outros incluído.</p>
+          </article>
+
+          <article class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 m-0">Pagamento único (sem mensalidade)</h2>
+            <p class="mt-1.5 text-sm text-slate-600 m-0">Pagou, é seu. Sem assinatura recorrente para continuar cadastrando clientes, gerando orçamentos e salvando comprovantes.</p>
+          </article>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-slate-200">
+          <h2 class="text-2xl font-bold text-slate-900 m-0">Opções de Aquisição (Licença Única — Pagou, é seu)</h2>
+          <p class="mt-1.5 text-sm text-slate-600">Escolha o formato que melhor atende a rotina da sua operação. Não inclui emissão de NF-e/NFS-e.</p>
+
+          <div class="grid lg:grid-cols-2 gap-5 mt-5">
+            <article class="card p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Para operação enxuta</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 m-0">Versão Essencial</h3>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="dinheiro text-3xl sm:text-4xl font-bold text-slate-900">R$ 2.500</span>
+                <span class="text-xs font-medium text-slate-500">valor de referência · pagamento único</span>
+              </div>
+              <ul class="lista-check mt-5 text-slate-700">
+                <li>Instalação pronta no computador (Windows/Linux)</li>
+                <li>Cadastro de clientes com código rápido (<code>CLI-XXXX</code>)</li>
+                <li>Orçamentos completos do segmento + Serviços Gerais / Outros</li>
+                <li>Gerador de mensagem para WhatsApp com template editável</li>
+                <li>Registro de aprovação com anexo obrigatório (print/PDF)</li>
+                <li>Impressão / geração de PDF limpo do orçamento</li>
+                <li>Backup local seguro (gerar e restaurar)</li>
+              </ul>
+            </article>
+
+            <article class="card card-destaque p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Para operação expandida</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 m-0">Versão Completa</h3>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="dinheiro text-3xl sm:text-4xl font-bold text-slate-900">R$ 4.800</span>
+                <span class="text-xs font-medium text-slate-500">valor de referência · pagamento único</span>
+              </div>
+              <p class="mt-3 text-sm font-semibold text-emerald-800 m-0">Tudo da Versão Essencial, e também:</p>
+              <ul class="lista-check mt-3 text-slate-700">
+                <li>Múltiplos segmentos configuráveis (ex.: Oficina, Informática, Refrigeração, Predial)</li>
+                <li>Importação e exportação de planilhas Excel/CSV com ajuste de colunas</li>
+                <li>Backup em nuvem (Google Drive / OneDrive)</li>
+                <li>Atualizador de versões</li>
+                <li>Opção de integração com API Oficial do WhatsApp (custo de envio direto com a Meta, se desejar ativar)</li>
+              </ul>
+            </article>
+          </div>
+
+          <aside class="mt-6 rounded-xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
+            <h3 class="text-sm font-bold text-amber-950 m-0">Transparência sobre valores e garantia</h3>
+            <p class="mt-1.5 text-sm text-amber-900 m-0">Valores aproximados de referência — podem ser ajustados conforme o escopo, tamanho da operação e condições negociadas. Licenciamento de pagamento único (sem assinatura mensal). Inclui 30 dias de garantia para correções técnicas após a instalação; melhorias futuras ou suporte contínuo podem ser combinados sob demanda.</p>
+          </aside>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a class="btn btn-primary" id="btn-contato" target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send?text=">Falar sobre implantação</a>
+            <a class="btn btn-secondary" href="#painel">Voltar para a demonstração prática</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /bloco: comercial -->
+  </main>
+
+  <!-- bloco: modal-whatsapp -->
+  <div class="modal" id="modal-whatsapp" hidden>
+    <div class="modal-panel p-5" role="dialog" aria-modal="true" aria-labelledby="titulo-whatsapp">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white grid place-items-center">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+          </span>
+          <h2 id="titulo-whatsapp" class="text-lg font-bold text-slate-900 m-0">Prévia WhatsApp</h2>
+        </div>
+        <button type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 grid place-items-center cursor-pointer border-0 bg-transparent text-lg" aria-label="Fechar" data-action="fechar-modal" data-modal="modal-whatsapp">&times;</button>
+      </div>
+
+      <div class="mt-3 inline-flex rounded-lg bg-slate-100 p-1" role="tablist" aria-label="Mensagem e modelo">
+        <button type="button" class="aba rounded-md px-3 py-1.5 text-xs font-semibold" id="tab-mensagem" role="tab" aria-selected="true" aria-controls="aba-mensagem" data-action="aba-whatsapp" data-aba="mensagem">Mensagem pronta</button>
+        <button type="button" class="aba rounded-md px-3 py-1.5 text-xs font-semibold" id="tab-modelo" role="tab" aria-selected="false" aria-controls="aba-modelo" data-action="aba-whatsapp" data-aba="modelo">Editar modelo padrão</button>
+      </div>
+
+      <div id="aba-mensagem" class="mt-3.5" role="tabpanel">
+        <label class="block text-xs font-semibold text-slate-600" for="mensagem_final">Texto final (pode editar livremente antes de enviar)</label>
+        <textarea class="field mt-1 text-sm" id="mensagem_final" name="mensagem_final" rows="11" maxlength="6000"></textarea>
+        <label id="caixa-marcar-enviado" class="mt-3 flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+          <input id="marcar_enviado" name="marcar_enviado" type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
+          Marcar este orçamento como "Enviado" ao copiar ou abrir no WhatsApp
+        </label>
+        <p id="aviso-whatsapp" class="mt-2 text-xs text-amber-700" hidden></p>
+        <div class="mt-4 flex flex-wrap justify-end gap-2">
+          <button type="button" class="btn btn-secondary" data-action="copiar-mensagem">Copiar Mensagem</button>
+          <a class="btn btn-primary" id="link-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/">Abrir no WhatsApp</a>
+        </div>
+      </div>
+
+      <div id="aba-modelo" class="mt-3.5" role="tabpanel" hidden>
+        <p class="text-xs text-slate-600 m-0">Variáveis aceitas: <code>{cliente_nome}</code> <code>{codigo_orcamento}</code> <code>{veiculo}</code> <code>{placa}</code> <code>{itens}</code> <code>{valor_total}</code> <code>{garantia}</code> <code>{codigo_aprovacao}</code> <code>{empresa_nome}</code></p>
+        <label class="block text-xs font-semibold text-slate-600 mt-3" for="template_mensagem">Modelo padrão da oficina</label>
+        <textarea class="field mt-1 font-mono text-xs" id="template_mensagem" name="template_mensagem" rows="10" maxlength="4000"></textarea>
+        <div class="mt-4 flex flex-wrap justify-between gap-2">
+          <button type="button" class="btn btn-secondary" data-action="restaurar-template">Restaurar original</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-secondary" data-action="salvar-template">Salvar modelo</button>
+            <button type="button" class="btn btn-primary" data-action="aplicar-template">Atualizar mensagem</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /bloco: modal-whatsapp -->
+
+  <!-- bloco: modal-aprovacao -->
+  <div class="modal" id="modal-aprovacao" hidden>
+    <form class="modal-panel p-5" id="form-aprovacao" role="dialog" aria-modal="true" aria-labelledby="titulo-aprovacao" novalidate>
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200">
+        <h2 id="titulo-aprovacao" class="text-lg font-bold text-slate-900 m-0">Comprovante de Aprovação</h2>
+        <button type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 grid place-items-center cursor-pointer border-0 bg-transparent text-lg" aria-label="Fechar" data-action="fechar-modal" data-modal="modal-aprovacao">&times;</button>
+      </div>
+
+      <p id="aprovacao-resumo" class="mt-3 text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-2 rounded-lg"></p>
+
+      <div class="mt-3.5">
+        <label class="block text-xs font-semibold text-slate-700" for="aprovacao_data">Data/Hora da Aprovação *</label>
+        <input class="field text-sm" id="aprovacao_data" name="aprovacao_data" type="datetime-local" required>
+      </div>
+
+      <div class="mt-3.5">
+        <label class="block text-xs font-semibold text-slate-700" for="aprovacao_observacao">Observações <span class="font-normal text-slate-400">(opcional)</span></label>
+        <textarea class="field text-sm !min-h-[4.5rem]" id="aprovacao_observacao" name="aprovacao_observacao" rows="2" maxlength="500" placeholder="Ex.: Cliente confirmou pelo WhatsApp e pediu prioridade"></textarea>
+      </div>
+
+      <div class="mt-3.5">
+        <label class="block text-xs font-semibold text-slate-700" for="aprovacao_arquivo">Anexar Comprovante (Imagem ou PDF) <span class="text-rose-600">*Obrigatório</span></label>
+        <label id="dropzone-aprovacao" for="aprovacao_arquivo" class="dropzone mt-1.5 p-4 flex flex-col items-center justify-center text-center cursor-pointer">
+          <svg class="w-7 h-7 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+          <span class="text-xs font-semibold text-slate-700">Clique para selecionar print (JPG/PNG) ou arquivo PDF</span>
+          <span class="text-[11px] text-slate-500 mt-0.5">Sem esse comprovante o sistema não trava nem aprova o orçamento.</span>
+          <input class="sr-only" id="aprovacao_arquivo" name="aprovacao_arquivo" type="file" accept="image/*,.pdf,application/pdf" required>
+        </label>
+        <div id="aprovacao-preview" class="mt-3 p-2.5 rounded-lg border border-slate-200 bg-slate-50" hidden>
+          <img id="aprovacao-preview-img" alt="Prévia do comprovante" class="max-h-44 mx-auto rounded border border-slate-200 bg-white object-contain" hidden>
+          <p id="aprovacao-preview-nome" class="text-xs font-medium text-slate-700 mt-1.5 text-center m-0"></p>
+        </div>
+        <p id="erro-aprovacao" class="erro" data-erro hidden></p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="button" class="btn btn-secondary" data-action="fechar-modal" data-modal="modal-aprovacao">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-confirmar-aprovacao" disabled>Confirmar Aprovação</button>
+      </div>
+    </form>
+  </div>
+  <!-- /bloco: modal-aprovacao -->
+
+  <!-- bloco: modal-cliente -->
+  <div class="modal" id="modal-cliente" hidden>
+    <form class="modal-panel p-5" id="form-modal-cliente" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-cliente" novalidate>
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200">
+        <h2 id="titulo-modal-cliente" class="text-lg font-bold text-slate-900 m-0">Novo Cliente</h2>
+        <button type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 grid place-items-center cursor-pointer border-0 bg-transparent text-lg" aria-label="Fechar" data-action="fechar-modal" data-modal="modal-cliente">&times;</button>
+      </div>
+      <input type="hidden" id="modal_cli_codigo">
+      <p class="mt-3 text-xs text-slate-500 m-0">Código do cliente: <strong id="modal_cli_codigo_view" class="text-slate-800">CLI-0001</strong></p>
+      <div class="mt-3 grid gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700" for="modal_cli_nome">Nome completo *</label>
+          <input class="field" id="modal_cli_nome" required maxlength="120">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700" for="modal_cli_telefone">Telefone / WhatsApp *</label>
+          <input class="field" id="modal_cli_telefone" required maxlength="20" inputmode="tel" placeholder="(11) 98888-0000">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700" for="modal_cli_endereco">Endereço <span class="text-slate-400">(opcional)</span></label>
+          <input class="field" id="modal_cli_endereco" maxlength="180">
+        </div>
+      </div>
+      <p id="erro-modal-cliente" class="erro" hidden></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" class="btn btn-secondary" data-action="fechar-modal" data-modal="modal-cliente">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+      </div>
+    </form>
+  </div>
+  <!-- /bloco: modal-cliente -->
+
+  <template id="tpl-item">
+    <div class="item-row grid grid-cols-1 sm:grid-cols-6 md:grid-cols-12 gap-2.5 items-end border border-slate-200 rounded-lg p-3 bg-white" data-item>
+      <label class="sm:col-span-6 md:col-span-4 block text-xs font-medium text-slate-600">
+        <span>Descrição</span>
+        <input class="field !mt-1 text-sm" name="item_descricao" maxlength="160" placeholder="Ex.: Pastilha de freio" autocomplete="off">
+      </label>
+      <label class="sm:col-span-3 md:col-span-3 block text-xs font-medium text-slate-600">
+        <span>Categoria / origem</span>
+        <select class="field !mt-1 text-sm" name="item_categoria">
+          <option value="peca">Peça</option>
+          <option value="servico_automotivo">Serviço automotivo</option>
+          <option value="servicos_gerais">Serviços Gerais / Outros</option>
+        </select>
+      </label>
+      <label class="sm:col-span-1 md:col-span-1 block text-xs font-medium text-slate-600">
+        <span>Qtd</span>
+        <input class="field !mt-1 text-sm" name="item_quantidade" inputmode="decimal" value="1" autocomplete="off">
+      </label>
+      <label class="sm:col-span-2 md:col-span-2 block text-xs font-medium text-slate-600">
+        <span>Valor unit. (R$)</span>
+        <input class="field !mt-1 text-sm" name="item_valor_unitario" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      </label>
+      <div class="sm:col-span-6 md:col-span-2 flex items-center justify-between gap-2 pb-1">
+        <div class="min-w-0">
+          <span class="block text-[11px] text-slate-400">Subtotal</span>
+          <strong class="dinheiro text-sm text-slate-900 whitespace-nowrap" data-subtotal>R$&nbsp;0,00</strong>
+        </div>
+        <button type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-800 bg-transparent border-0 cursor-pointer p-1 shrink-0" data-action="remover-item">Remover</button>
+      </div>
+      <p class="origem-nota sm:col-span-6 md:col-span-12 text-[11px] font-medium text-emerald-800 m-0" hidden>Item herdado do módulo global <code>core/servicos_gerais/</code> (Serviços Gerais / Outros).</p>
+    </div>
+  </template>
+
+  <p class="toast no-print" id="toast" role="status" hidden></p>
+
+  <!-- bloco: rodape -->
+  <footer class="credito-footer">
+    <div class="wrap flex flex-wrap items-center justify-between gap-2 text-center sm:text-left">
+      <span id="footer-empresa-info">Auto Center Silva · Sistema de Gestão de Serviços</span>
+      <span class="font-medium text-slate-200">Desenvolvido por Luan Silva</span>
+    </div>
+  </footer>
+  <!-- /bloco: rodape -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>
