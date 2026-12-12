@@ -469,6 +469,40 @@ code {
   overflow: hidden;
 }
 
+.nicho-select {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  max-width: 100%;
+}
+
+.folha {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.folha-imagem {
+  float: right;
+  margin: 0 0 0.75rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.folha-agua {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.folha-texto {
+  position: relative;
+  z-index: 1;
+}
+
 /* Impressão limpa do orçamento */
 @media print {
   .topbar,
