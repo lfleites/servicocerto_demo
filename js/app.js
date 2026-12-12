@@ -1182,7 +1182,9 @@
     if (rota.tela === "clientes") renderClientes();
     if (rota.tela === "configuracoes") renderConfiguracoes();
     if (rota.tela === "backup") document.title = "Backup · Serviço Certo";
-    if (rota.tela === "comercial") document.title = "Sobre o Sistema & Valores · Serviço Certo";
+    if (rota.tela === "comercial") {
+      document.title = "Sobre o Sistema & Valores · " + ((db.empresa && db.empresa.nome) || "Serviço Certo");
+    }
   }
 
   function atualizarLinkWhatsapp(cliente) {
