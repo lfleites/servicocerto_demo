@@ -396,3 +396,106 @@
   window.addEventListener("hashchange", atualizarVisibilidadeSecoes);
   atualizarVisibilidadeSecoes();
 })();
+
+/* === Atualização Fases 9 e 10 (Notificações, Minhas OS, SLA 720h, Designação e Contratos) === */
+(function () {
+  var NOTIF_LIST = [
+    { tipo: "SLA", texto: "OS-0003 está com SLA estourado (vermelho)." },
+    { tipo: "Transferência", texto: "OS-0002 aguarda aceite (Push) na Unidade Zona Sul." },
+    { tipo: "Contrato", texto: "Contrato CTR-2026-01 vence revisão periódica em 3 dias." }
+  ];
+
+  var CONTRATOS_MOCK = [
+    { id: "CTR-2026-01", cliente: "Transportadora Horizonte", nicho: "Oficina Mecânica", loja: "Unidade Matriz", periodicidade: "Mensal", vigencia: "01/01/2026 a 31/12/2026", valor: "R$ 1.850,00", anterior: null },
+    { id: "CTR-2026-02-V2", cliente: "Clínica Vida", nicho: "Refrigeração", loja: "Unidade Zona Sul", periodicidade: "Trimestral", vigencia: "01/07/2026 a 30/06/2027", valor: "R$ 920,00", anterior: "CTR-2026-02-V1" }
+  ];
+
+  function renderNotificacoes() {
+    var lista = document.getElementById("lista-notificacoes");
+    var badge = document.getElementById("badge-notificacoes");
+    if (!lista || !badge) return;
+    badge.textContent = String(NOTIF_LIST.length);
+    lista.innerHTML = NOTIF_LIST.map(function (n) {
+      return '<li class="p-2 rounded bg-slate-50 border border-slate-200"><strong class="text-slate-800">' + n.tipo + ":</strong> " + n.texto + "</li>";
+    }).join("");
+  }
+
+  function renderContratos() {
+    var el = document.getElementById("conteudo-contratos");
+    if (!el) return;
+    el.innerHTML = CONTRATOS_MOCK.map(function (c) {
+      return '<div class="card p-4">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div><h2 class="text-base font-bold m-0">' + c.id + " · " + c.cliente + "</h2>" +
+          '<p class="text-xs text-slate-600 mt-1 m-0">' + c.nicho + " · " + c.loja + " · Periodicidade: <strong>" + c.periodicidade + "</strong> · Vigência: " + c.vigencia + "</p>" +
+          (c.anterior ? '<p class="text-[11px] text-slate-500 mt-1 m-0">Versão anterior vinculada: <code>' + c.anterior + "</code></p>" : "") +
+          "</div>" +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="versionar-contrato" data-cid="' + c.id + '">Nova versão</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="gerar-rascunho-contrato" data-cid="' + c.id + '">Gerar rascunho de OS</button>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function atualizarVisibilidadeContratos() {
+    var sec = document.getElementById("tela-contratos");
+    if (!sec) return;
+    var ativo = (location.hash || "#painel") === "#contratos";
+    sec.hidden = !ativo;
+    if (ativo) renderContratos();
+  }
+
+  document.addEventListener("click", function (e) {
+    var btnNotif = e.target.closest("#btn-usuario-notificacoes");
+    var pop = document.getElementById("popover-notificacoes");
+    if (btnNotif && pop) {
+      pop.hidden = !pop.hidden;
+      btnNotif.setAttribute("aria-expanded", String(!pop.hidden));
+      return;
+    }
+    var actEl = e.target.closest("[data-action]");
+    if (!actEl) return;
+    var act = actEl.getAttribute("data-action");
+    if (act === "fechar-notificacoes" && pop) {
+      pop.hidden = true;
+    } else if (act === "toggle-minhas-os") {
+      var pressed = actEl.getAttribute("aria-pressed") === "true";
+      actEl.setAttribute("aria-pressed", String(!pressed));
+      actEl.classList.toggle("btn-primary", !pressed);
+      actEl.classList.toggle("btn-secondary", pressed);
+      localStorage.setItem("servicocerto.demo.minhas_os", String(!pressed));
+    } else if (act === "versionar-contrato") {
+      var toastEl = document.getElementById("toast");
+      if (toastEl) { toastEl.textContent = "Nova versão gerada preservando contrato_anterior_id no histórico."; toastEl.hidden = false; }
+    } else if (act === "gerar-rascunho-contrato") {
+      var toastEl2 = document.getElementById("toast");
+      if (toastEl2) { toastEl2.textContent = "Rascunho de OS criado sem número definitivo (tarja de contrato)."; toastEl2.hidden = false; }
+    }
+  });
+
+  window.addEventListener("hashchange", atualizarVisibilidadeContratos);
+  renderNotificacoes();
+  atualizarVisibilidadeContratos();
+})();
+
+/* Menu mobile expansível via botão do usuário */
+document.addEventListener("click", function (e) {
+  var btnUser = e.target.closest("#btn-usuario-notificacoes");
+  if (btnUser && window.innerWidth < 1024) {
+    var nav = document.getElementById("nav-principal");
+    if (nav) {
+      nav.classList.toggle("hidden");
+      nav.classList.toggle("flex");
+    }
+  }
+  var navLink = e.target.closest("#nav-principal a");
+  if (navLink && window.innerWidth < 1024) {
+    var navEl = document.getElementById("nav-principal");
+    if (navEl) {
+      navEl.classList.add("hidden");
+      navEl.classList.remove("flex");
+    }
+  }
+});
